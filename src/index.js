@@ -63,7 +63,7 @@ app.post('/at', (req,res)=> {
 app.post('/acir', (req,res)=> {
 	const { ra } = req.body;
 
-	if(!r){
+	if(!ra){
 		return res.status(400).send({ error: 'Inserta un numero' });
 	}
 
