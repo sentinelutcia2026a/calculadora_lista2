@@ -1,16 +1,13 @@
-//Importacion de librerias.
+
 const express = require('express');
 const app = express();
 
-// Muestra las solicitudes de consola.
 const morgan = require('morgan'); 
-//Permite conexiones externas.
+
 const cors = require('cors');
 
-
-//Configuracion en el puerto 3000
 app.set('port', process.env.PORT || 3000);
-app.set('json spaces', 2); // Habilitamos el JSON
+app.set('json spaces', 2);
 
 app.use(morgan('dev'));
 
@@ -27,100 +24,88 @@ app.get('/', (req,res)=>{
 });
 
 
-//SUMA.
-app.post('/sumar', (req,res)=> {
-	const { num1,num2 } = req.body;
+app.post('/suma', (req,res)=> {
+	const { n1,n2 } = req.body;
 
-	if(!num1 || !num2){
-		return res.status(400).send({ error: 'Faltan numeros para sumar.' });
+	if(!n1 || !n2){
+		return res.status(400).send({ error: 'Inserta un numero' });
 	}
 
-	const resultado = num1 + num2;
+	const r = n1 + n2;
 
-	res.send({ resultado });
+	res.send({ r });
 })
 
+app.post('/acu', (req,res)=> {
+	const { l} = req.body;
 
-
-//AREA-CUADRADO
-app.post('/area-cuadrado', (req,res)=> {
-	const { lado } = req.body;
-
-	if(!lado){
-		return res.status(400).send({ error: 'Faltan el lado!.' });
+	if(!l){
+		return res.status(400).send({ error: 'Inserta un numero' });
 	}
 
-	const resultado = lado * lado;
+	const r = l* l;
 
-	res.send({ resultado });
+	res.send({ r });
 })
 
-//AREA-TRIANGULO.
-app.post('/area-triangulo', (req,res)=> {
-	const { base,altura } = req.body;
+app.post('/at', (req,res)=> {
+	const { b,al } = req.body;
 
-	if(!base || !altura){
-		return res.status(400).send({ error: 'Faltan numeros para hacer la operacion.' });
+	if(!b || !al){
+		return res.status(400).send({ error: 'Inserta un numero' });
 	}
 
-	const resultado = (base * altura) / 2;
+	const r= (b * al) / 2;
 
-	res.send({ resultado });
+	res.send({ r });
 })
 
-//AREA-CIRCULO.
-app.post('/area-circulo', (req,res)=> {
-	const { radio } = req.body;
+app.post('/acir', (req,res)=> {
+	const { ra } = req.body;
 
-	if(!radio){
-		return res.status(400).send({ error: 'Falta el radio' });
+	if(!r){
+		return res.status(400).send({ error: 'Inserta un numero' });
 	}
 
-	const resultado = 3.1416 * (radio * radio);
+	const r = 3.1416 * (ra * ra);
 
-	res.send({ resultado });
+	res.send({ r });
 })
 
-//PERIMETRO-CUADRADO
+app.post('/per-cir', (req,res)=> {
+	const { di } = req.body;
 
-app.post('/per-cuadrado', (req,res)=> {
-	const { lado } = req.body;
-
-	if(!lado){
-		return res.status(400).send({ error: 'Falta el lado!' });
+	if(!di){
+		return res.status(400).send({ error: 'Inserta un numero' });
 	}
 
-	const resultado = 4 * lado;
+	const r = 3.1416 * di;
 
-	res.send({ resultado });
+	res.send({ r });
 })
 
-//PERIMETRO-TRIANGULO
+app.post('/per-cu', (req,res)=> {
+	const { l} = req.body;
 
-app.post('/per-triangulo', (req,res)=> {
-	const { lado } = req.body;
-
-	if(!lado){
-		return res.status(400).send({ error: 'Falta el lado' });
+	if(!l){
+		return res.status(400).send({ error: 'Inserta un numero' });
 	}
 
-	const resultado = lado * 3;
+	const r = 4 * l;
 
-	res.send({ resultado });
+	res.send({ r });
 })
 
-//PERIMETRO-CIRCULO
+app.post('/per-tri', (req,res)=> {
+	const { l} = req.body;
 
-app.post('/per-circulo', (req,res)=> {
-	const { diametro } = req.body;
-
-	if(!diametro){
-		return res.status(400).send({ error: 'Falta el diametro!' });
+	if(!l){
+		return res.status(400).send({ error: 'Inserta un numero' });
 	}
 
-	const resultado = 3.1416 * diametro;
+	const r = l * 3;
 
-	res.send({ resultado });
+	res.send({ r });
 })
 
 
